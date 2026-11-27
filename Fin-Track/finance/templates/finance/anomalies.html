@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Spending anomalies | FinTrack Pro{% endblock %}
+{% block page_title %}Spending anomalies{% endblock %}
+{% block content %}
+<section class="page-head glass-card">
+  <div>
+    <p class="eyebrow">Variance monitor</p>
+    <h2>Spot unusual category activity.</h2>
+    <p class="muted">Last 30 days compared with the prior three 30-day windows for each active category.</p>
+  </div>
+  <span class="badge {% if anomaly_count %}badge--warning{% else %}badge--success{% endif %}">{{ anomaly_count }} flagged</span>
+</section>
+
+<section class="glass-card table-card">
+  <header class="card-head card-head--wrap">
+    <div><p class="eyebrow">Detected changes</p><h3>Categories above baseline</h3></div>
+    <a class="text-link" href="{% url 'digest' %}">View digest</a>
+  </header>
+  <div class="table-scroll">
+    <table class="data-table">
+      <thead>
+        <tr><th>Category</th><th class="num">Last 30 days</th><th class="num">Baseline / 30 days</th><th class="num">Increase</th><th class="num">Extra spend</th></tr>
+      </thead>
+      <tbody>
+        {% for item in anomalies %}
+        <tr>
+          <td><span class="cell-title">{{ item.category }}</span><span class="cell-sub">History window: 90 days</span></td>
+          <td class="num">{{ item.current_30_days|floatformat:2 }}</td>
+          <td class="num">{{ item.baseline_average_30_days|floatformat:2 }}</td>
+          <td class="num"><span class="badge badge--warning">{{ item.increase_percent|floatformat:0 }}%</span></td>
+          <td class="num">{{ item.extra_spend|floatformat:2 }}</td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="5"><p class="empty-state__text">No anomalies detected. Spending is within the expected range for your own history.</p></td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="glass-card empty-state">
+  <p class="eyebrow">Interpretation</p>
+  <h3>Review before acting.</h3>
+  <p class="muted">A flag is a prompt to inspect your records, not proof of an error or a recommendation. This is an estimate based only on your own records, not guaranteed financial advice.</p>
+</section>
+{% endblock %}

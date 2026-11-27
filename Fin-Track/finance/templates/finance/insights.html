@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Insights | FinTrack Pro{% endblock %}
+{% block page_title %}Insights{% endblock %}
+{% block content %}
+<section class="page-head glass-card">
+  <div>
+    <p class="eyebrow">Intelligence layer</p>
+    <h2>Financial insights</h2>
+    <p class="muted">Generate guidance from your own records and review recommendations with context.</p>
+  </div>
+  <button class="btn btn--primary" id="generateInsights" type="button">Generate insights</button>
+</section>
+
+<section class="glass-card table-card">
+  <header class="card-head"><div><p class="eyebrow">Briefing</p><h3>Insight library</h3></div></header>
+  <div id="insightGrid"><p class="muted">Loading insight cards...</p></div>
+  <p class="disclaimer">Estimates are not guaranteed financial advice.</p>
+</section>
+{% endblock %}

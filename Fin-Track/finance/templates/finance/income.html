@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+{% block title %}Income | FinTrack Pro{% endblock %}
+{% block page_title %}Income{% endblock %}
+{% block content %}
+<section class="page-head glass-card">
+  <div>
+    <p class="eyebrow">Revenue ledger</p>
+    <h2>Income records</h2>
+    <p class="muted">Capture earnings, review sources, and keep your cashflow history precise.</p>
+  </div>
+  <button class="btn btn--ghost" id="incomeExportBtn" type="button" data-report-type="annual">Export CSV</button>
+</section>
+
+<div class="workspace-grid">
+  <section class="glass-card form-card">
+    <header class="card-head">
+      <div><p class="eyebrow">New entry</p><h3>Add income</h3></div>
+    </header>
+    <form id="incomeForm" class="stack-form form-grid" novalidate>
+      <div class="field">
+        <label for="incomeSource">Source</label>
+        <input id="incomeSource" name="source" type="text" maxlength="120" placeholder="Payroll" required>
+      </div>
+      <div class="field">
+        <label for="incomeCategory">Category</label>
+        <select id="incomeCategory" name="category">
+          <option value="salary">Salary</option>
+          <option value="freelance">Freelance</option>
+          <option value="business">Business</option>
+          <option value="investment">Investment</option>
+          <option value="gift">Gift</option>
+          <option value="other">Other</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="incomeAmount">Amount</label>
+        <input id="incomeAmount" name="amount" type="number" min="0.01" step="0.01" placeholder="—" required>
+      </div>
+      <div class="field">
+        <label for="incomeDate">Date</label>
+        <input id="incomeDate" name="date" type="date" required>
+      </div>
+      <div class="field field--full">
+        <label for="incomeDescription">Description</label>
+        <textarea id="incomeDescription" name="description" rows="3" placeholder="Optional context"></textarea>
+      </div>
+      <label class="check-field field--full" for="incomeRecurring">
+        <input id="incomeRecurring" name="is_recurring" type="checkbox">
+        <span>Recurring income</span>
+      </label>
+      <div class="form-actions form-actions--full">
+        <button class="btn btn--primary" id="incomeSubmit" type="submit">Add income</button>
+        <button class="btn btn--ghost" id="incomeCancel" type="button" hidden>Cancel edit</button>
+      </div>
+    </form>
+  </section>
+
+  <section class="glass-card form-card">
+    <header class="card-head">
+      <div><p class="eyebrow">Bulk entry</p><h3>Import CSV</h3></div>
+    </header>
+    <form id="incomeImportForm" class="dropzone" enctype="multipart/form-data">
+      <input id="incomeImportFile" name="file" type="file" accept=".csv,text/csv" required>
+      <label for="incomeImportFile" class="dropzone__label">Drop a CSV file here or choose one</label>
+      <button class="btn btn--secondary" type="submit">Import file</button>
+    </form>
+    <p class="field__hint">Expected columns follow the income export format.</p>
+  </section>
+</div>
+
+<section class="glass-card table-card">
+  <header class="card-head card-head--wrap">
+    <div><p class="eyebrow">History</p><h3>Recorded income</h3></div>
+    <div class="filter-bar">
+      <input id="incomeSearch" type="search" placeholder="Search source" aria-label="Search income">
+      <select id="incomeCategoryFilter" aria-label="Filter by source">
+        <option value="">All sources</option>
+        <option value="salary">Salary</option>
+        <option value="freelance">Freelance</option>
+        <option value="business">Business</option>
+        <option value="investment">Investment</option>
+        <option value="gift">Gift</option>
+        <option value="other">Other</option>
+      </select>
+      <input id="incomeDateFrom" type="date" aria-label="From date">
+      <input id="incomeDateTo" type="date" aria-label="To date">
+      <button class="btn btn--ghost btn--small" id="incomeFilterReset" type="button">Reset</button>
+    </div>
+  </header>
+  <div class="table-scroll">
+    <table id="incomeTable" class="data-table">
+      <thead><tr><th>Date</th><th>Source</th><th>Category</th><th class="num">Amount</th><th>Recurring</th><th class="actions-col">Actions</th></tr></thead>
+      <tbody id="incomeTableBody">
+        <tr class="skeleton-row"><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

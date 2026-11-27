@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% block title %}Goals | FinTrack Pro{% endblock %}
+{% block page_title %}Goals{% endblock %}
+{% block content %}
+<section class="page-head glass-card">
+  <div>
+    <p class="eyebrow">Future planning</p>
+    <h2>Savings goals</h2>
+    <p class="muted">Define targets, track contributions, and review projected completion dates.</p>
+  </div>
+</section>
+
+<div class="workspace-grid">
+  <section class="glass-card form-card">
+    <header class="card-head"><div><p class="eyebrow">New goal</p><h3>Create savings goal</h3></div></header>
+    <form id="goalForm" class="stack-form form-grid" novalidate>
+      <div class="field field--full">
+        <label for="goalName">Name</label>
+        <input id="goalName" name="name" type="text" maxlength="140" placeholder="Goal name" required>
+      </div>
+      <div class="field">
+        <label for="goalTarget">Target amount</label>
+        <input id="goalTarget" name="target_amount" type="number" min="0.01" step="0.01" placeholder="—" required>
+      </div>
+      <div class="field">
+        <label for="goalStarting">Starting amount</label>
+        <input id="goalStarting" name="starting_amount" type="number" min="0" step="0.01" placeholder="—">
+      </div>
+      <div class="field">
+        <label for="goalTargetDate">Target date</label>
+        <input id="goalTargetDate" name="target_date" type="date">
+      </div>
+      <div class="field">
+        <label for="goalIcon">Icon key</label>
+        <select id="goalIcon" name="icon">
+          <option value="target">Target</option>
+          <option value="home">Home</option>
+          <option value="car">Transport</option>
+          <option value="plane">Travel</option>
+          <option value="shield">Security</option>
+          <option value="book-open">Education</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="goalColor">Color</label>
+        <input id="goalColor" name="color" type="color" value="#d4af37">
+      </div>
+      <div class="field field--full">
+        <label for="goalNotes">Notes</label>
+        <textarea id="goalNotes" name="notes" rows="3" placeholder="Optional context"></textarea>
+      </div>
+      <div class="form-actions form-actions--full"><button class="btn btn--primary" type="submit">Create goal</button></div>
+    </form>
+  </section>
+
+  <section class="glass-card form-card">
+    <header class="card-head"><div><p class="eyebrow">Add funds</p><h3>Record contribution</h3></div></header>
+    <form id="contributionForm" class="stack-form form-grid" novalidate>
+      <div class="field field--full">
+        <label for="contributionGoal">Goal</label>
+        <select id="contributionGoal" name="goal" required><option value="">Choose goal</option></select>
+      </div>
+      <div class="field">
+        <label for="contributionAmount">Amount</label>
+        <input id="contributionAmount" name="amount" type="number" min="0.01" step="0.01" placeholder="—" required>
+      </div>
+      <div class="field">
+        <label for="contributionDate">Date</label>
+        <input id="contributionDate" name="date" type="date" required>
+      </div>
+      <div class="field field--full">
+        <label for="contributionNote">Note</label>
+        <input id="contributionNote" name="note" type="text" maxlength="200" placeholder="Optional">
+      </div>
+      <div class="form-actions form-actions--full"><button class="btn btn--secondary" type="submit">Add contribution</button></div>
+    </form>
+  </section>
+</div>
+
+<section class="glass-card table-card">
+  <header class="card-head"><div><p class="eyebrow">Progress</p><h3>Goal list</h3></div></header>
+  <div class="card-grid" id="goalList"><p class="muted">Loading goals...</p></div>
+</section>
+
+<section class="glass-card table-card">
+  <header class="card-head"><div><p class="eyebrow">Activity</p><h3>Contribution history</h3></div></header>
+  <div id="goalHistory" class="list-stack"><p class="muted">Choose a goal to view contributions.</p></div>
+</section>
+{% endblock %}

@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% block title %}Digest | FinTrack Pro{% endblock %}
+{% block page_title %}Periodic digest{% endblock %}
+{% block content %}
+<section class="page-head glass-card">
+  <div>
+    <p class="eyebrow">Executive summary</p>
+    <h2>Your money at a glance.</h2>
+    <p class="muted">A compact operating review built only from the records you control.</p>
+  </div>
+  <div class="page-tabs" role="tablist" aria-label="Digest period">
+    <a class="page-tab {% if period == 'week' %}is-active{% endif %}" href="{% url 'digest' %}?period=week" role="tab" aria-selected="{% if period == 'week' %}true{% else %}false{% endif %}">Last 7 days</a>
+    <a class="page-tab {% if period == 'month' %}is-active{% endif %}" href="{% url 'digest' %}?period=month" role="tab" aria-selected="{% if period == 'month' %}true{% else %}false{% endif %}">Last 30 days</a>
+  </div>
+</section>
+
+<section class="kpi-grid" aria-label="Digest totals">
+  <article class="kpi-card glass-card" data-tone="gold">
+    <div class="kpi-card__top"><span>Income</span><span class="kpi-card__mark">IN</span></div>
+    <p class="kpi-value">{{ digest.income|floatformat:2 }}</p>
+    <p class="kpi-caption">Recorded in this period</p>
+  </article>
+  <article class="kpi-card glass-card" data-tone="silver">
+    <div class="kpi-card__top"><span>Expenses</span><span class="kpi-card__mark">EX</span></div>
+    <p class="kpi-value">{{ digest.expenses|floatformat:2 }}</p>
+    <p class="kpi-caption">Recorded in this period</p>
+  </article>
+  <article class="kpi-card glass-card" data-tone="gold">
+    <div class="kpi-card__top"><span>Net position</span><span class="kpi-card__mark">NT</span></div>
+    <p class="kpi-value">{{ digest.net|floatformat:2 }}</p>
+    <p class="kpi-caption">Income less expenses</p>
+  </article>
+  <article class="kpi-card glass-card" data-tone="silver">
+    <div class="kpi-card__top"><span>Savings rate</span><span class="kpi-card__mark">SR</span></div>
+    <p class="kpi-value">{{ digest.savings_rate|floatformat:1 }}%</p>
+    <div class="meter meter--slim"><span style="width: {{ digest.savings_rate|floatformat:0 }}%"></span></div>
+    <p class="kpi-caption">Retained share of income</p>
+  </article>
+</section>
+
+<section class="dashboard-grid">
+  <article class="glass-card panel">
+    <header class="card-head">
+      <div><p class="eyebrow">Allocation</p><h3>Top spending categories</h3></div>
+      <a class="text-link" href="{% url 'expenses' %}">Open expenses</a>
+    </header>
+    <div class="list-stack">
+      {% for row in digest.top_categories %}
+      <div class="list-item">
+        <span><span class="list-item__title">{{ row.category }}</span><span class="list-item__meta">{{ row.percentage|floatformat:1 }}% of category spend</span></span>
+        <span class="list-item__value">{{ row.amount|floatformat:2 }}</span>
+      </div>
+      {% empty %}
+      <p class="muted">No expenses recorded in this period.</p>
+      {% endfor %}
+    </div>
+  </article>
+  <article class="glass-card panel">
+    <header class="card-head">
+      <div><p class="eyebrow">Forward view</p><h3>Commitments and goals</h3></div>
+      <a class="text-link" href="{% url 'recurring' %}">Open recurring</a>
+    </header>
+    <div class="metric-strip">
+      <div><span>Upcoming payments</span><strong>{{ digest.upcoming_recurring_count }}</strong></div>
+      <div><span>Due amount</span><strong>{{ digest.upcoming_recurring_amount|floatformat:2 }}</strong></div>
+      <div><span>Active goals</span><strong>{{ digest.active_goal_count }}</strong></div>
+    </div>
+    <div class="list-stack">
+      <a class="list-item" href="{% url 'anomalies' %}">
+        <span><span class="list-item__title">Spending anomalies</span><span class="list-item__meta">Review categories above baseline</span></span>
+        <span class="badge badge--warning">{{ digest.spending_anomalies|length }}</span>
+      </a>
+    </div>
+  </article>
+</section>
+
+<section class="glass-card empty-state">
+  <p class="eyebrow">Reporting window</p>
+  <h3>{{ digest.period_start }} to {{ digest.period_end }}</h3>
+  <p class="muted">{{ digest.notice }}</p>
+</section>
+{% endblock %}

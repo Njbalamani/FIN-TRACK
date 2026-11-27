@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}Reports | FinTrack Pro{% endblock %}
+{% block page_title %}Reports{% endblock %}
+{% block content %}
+<section class="page-head glass-card">
+  <div>
+    <p class="eyebrow">Export center</p>
+    <h2>Reports</h2>
+    <p class="muted">Create period reports for archives, analysis, and external review.</p>
+  </div>
+</section>
+
+<section class="glass-card form-card">
+  <header class="card-head"><div><p class="eyebrow">New report</p><h3>Generate report</h3></div></header>
+  <form id="reportForm" class="stack-form form-grid" novalidate>
+    <div class="field">
+      <label for="reportType">Report type</label>
+      <select id="reportType" name="report_type">
+        <option value="monthly">Monthly</option>
+        <option value="annual">Annual</option>
+        <option value="category">Category-wise</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="reportFormat">File format</label>
+      <select id="reportFormat" name="file_format">
+        <option value="pdf">PDF</option>
+        <option value="xlsx">Excel</option>
+        <option value="csv">CSV</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="reportStartDate">Start date</label>
+      <input id="reportStartDate" name="start_date" type="date" required>
+    </div>
+    <div class="field">
+      <label for="reportEndDate">End date</label>
+      <input id="reportEndDate" name="end_date" type="date" required>
+    </div>
+    <div class="field field--full">
+      <label for="reportCategory">Category</label>
+      <select id="reportCategory" name="category_id"><option value="">All categories</option></select>
+    </div>
+    <div class="form-actions form-actions--full"><button class="btn btn--primary" type="submit">Create report</button></div>
+  </form>
+</section>
+
+<section class="glass-card table-card">
+  <header class="card-head"><div><p class="eyebrow">Archive</p><h3>Generated reports</h3></div></header>
+  <div class="table-scroll">
+    <table id="reportTable" class="data-table">
+      <thead><tr><th>Created</th><th>Type</th><th>Format</th><th>Period</th><th class="actions-col">File</th></tr></thead>
+      <tbody id="reportTableBody">
+        <tr class="skeleton-row"><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

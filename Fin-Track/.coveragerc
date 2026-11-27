@@ -1,0 +1,14 @@
+[run]
+source = accounts,finance
+omit =
+    */migrations/*
+    */tests/*
+    */admin.py
+    */apps.py
+    manage.py
+
+[report]
+show_missing = True
+skip_covered = True
+precision = 2
+fail_under = 70

@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% block title %}Receipts | FinTrack Pro{% endblock %}
+{% block page_title %}Receipt vault{% endblock %}
+{% block content %}
+<section class="page-head glass-card">
+  <div>
+    <p class="eyebrow">Document control</p>
+    <h2>Keep evidence close to the numbers.</h2>
+    <p class="muted">Private, user-scoped receipt files with SHA-256 deduplication and optional expense links.</p>
+  </div>
+  <span class="badge badge--gold">{{ receipts|length }} stored</span>
+</section>
+
+<section class="workspace-grid">
+  <article class="glass-card form-card">
+    <header class="card-head">
+      <div><p class="eyebrow">New upload</p><h3>Add a receipt</h3></div>
+    </header>
+    <form class="stack-form" method="post" enctype="multipart/form-data">
+      {% csrf_token %}
+      <input type="hidden" name="action" value="upload">
+      <div class="field">
+        <label for="receipt-file">Receipt file</label>
+        <input id="receipt-file" name="file" type="file" accept="image/jpeg,image/png,application/pdf" required>
+        <span class="field__hint">JPEG, PNG or PDF up to 5 MB. Duplicate files are rejected.</span>
+      </div>
+      <div class="field">
+        <label for="receipt-expense">Link to expense (optional)</label>
+        <select id="receipt-expense" name="expense">
+          <option value="">No specific expense</option>
+          {% for expense in expenses %}
+          <option value="{{ expense.pk }}">{{ expense.date|date:'Y-m-d' }} — {{ expense.merchant|default:expense.category.name }} — {{ expense.amount|floatformat:2 }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="form-actions"><button class="btn btn--primary" type="submit">Upload receipt</button></div>
+    </form>
+  </article>
+
+  <article class="glass-card panel">
+    <header class="card-head">
+      <div><p class="eyebrow">Storage policy</p><h3>Private by design</h3></div>
+    </header>
+    <div class="list-stack">
+      <div class="list-item"><span><span class="list-item__title">Encrypted transport</span><span class="list-item__meta">Use HTTPS in production deployments</span></span><span class="badge badge--success">Ready</span></div>
+      <div class="list-item"><span><span class="list-item__title">Generated filenames</span><span class="list-item__meta">Original paths are never stored</span></span><span class="badge badge--success">Active</span></div>
+      <div class="list-item"><span><span class="list-item__title">Manual retention</span><span class="list-item__meta">Receipts are not removed automatically</span></span><span class="badge badge--muted">Managed</span></div>
+    </div>
+  </article>
+</section>
+
+<section class="glass-card table-card">
+  <header class="card-head card-head--wrap">
+    <div><p class="eyebrow">Vault</p><h3>Stored receipts</h3></div>
+    <span class="muted">Downloads use your own account only.</span>
+  </header>
+  <div class="table-scroll">
+    <table class="data-table">
+      <thead>
+        <tr><th>File</th><th>Linked expense</th><th class="num">Size</th><th>Uploaded</th><th class="actions-col">Actions</th></tr>
+      </thead>
+      <tbody>
+        {% for receipt in receipts %}
+        <tr>
+          <td><span class="cell-title">{{ receipt.original_name }}</span><span class="cell-sub">{{ receipt.content_type }}</span></td>
+          <td>{% if receipt.expense %}{{ receipt.expense.date|date:'Y-m-d' }} — {{ receipt.expense.merchant|default:receipt.expense.category.name }}{% else %}<span class="muted">Unlinked</span>{% endif %}</td>
+          <td class="num">{{ receipt.size }} B</td>
+          <td>{{ receipt.uploaded_at|date:'Y-m-d H:i' }}</td>
+          <td class="actions-col">
+            <div class="row-actions">
+              <a class="btn btn--ghost btn--small" href="{% url 'api-receipt-download' receipt.pk %}">Download</a>
+              <form method="post">
+                {% csrf_token %}
+                <input type="hidden" name="action" value="delete">
+                <input type="hidden" name="receipt_id" value="{{ receipt.pk }}">
+                <button class="btn btn--danger btn--small" type="submit">Delete</button>
+              </form>
+            </div>
+          </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="5"><p class="empty-state__text">No receipts yet. Upload a JPEG, PNG, or PDF to start your vault.</p></td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

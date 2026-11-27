@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}Recurring | FinTrack Pro{% endblock %}
+{% block page_title %}Recurring{% endblock %}
+{% block content %}
+<section class="page-head glass-card">
+  <div>
+    <p class="eyebrow">Scheduled commitments</p>
+    <h2>Recurring payments</h2>
+    <p class="muted">Track obligations, reminders, and the next due date for every recurring item.</p>
+  </div>
+</section>
+
+<div class="workspace-grid workspace-grid--single">
+  <section class="glass-card form-card">
+    <header class="card-head"><div><p class="eyebrow">New commitment</p><h3>Add recurring payment</h3></div></header>
+    <form id="recurringForm" class="stack-form form-grid" novalidate>
+      <div class="field field--full">
+        <label for="recurringName">Name</label>
+        <input id="recurringName" name="name" type="text" maxlength="140" placeholder="Payment name" required>
+      </div>
+      <div class="field">
+        <label for="recurringAmount">Amount</label>
+        <input id="recurringAmount" name="amount" type="number" min="0.01" step="0.01" placeholder="—" required>
+      </div>
+      <div class="field">
+        <label for="recurringCategory">Category</label>
+        <select id="recurringCategory" name="category"><option value="">No category</option></select>
+      </div>
+      <div class="field">
+        <label for="recurringFrequency">Frequency</label>
+        <select id="recurringFrequency" name="frequency">
+          <option value="weekly">Weekly</option>
+          <option value="monthly">Monthly</option>
+          <option value="quarterly">Quarterly</option>
+          <option value="yearly">Yearly</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="recurringNextDue">Next due date</label>
+        <input id="recurringNextDue" name="next_due_date" type="date" required>
+      </div>
+      <div class="field">
+        <label for="recurringReminder">Reminder days</label>
+        <input id="recurringReminder" name="reminder_days" type="number" min="0" step="1" placeholder="—">
+      </div>
+      <div class="field">
+        <label for="recurringStatus">Status</label>
+        <select id="recurringStatus" name="status">
+          <option value="active">Active</option>
+          <option value="paused">Paused</option>
+          <option value="cancelled">Cancelled</option>
+        </select>
+      </div>
+      <div class="field field--full">
+        <label for="recurringNotes">Notes</label>
+        <textarea id="recurringNotes" name="notes" rows="3" placeholder="Optional context"></textarea>
+      </div>
+      <div class="form-actions form-actions--full"><button class="btn btn--primary" type="submit">Add recurring payment</button></div>
+    </form>
+  </section>
+</div>
+
+<section class="glass-card table-card">
+  <header class="card-head"><div><p class="eyebrow">Schedule</p><h3>Recurring list</h3></div></header>
+  <div id="recurringList" class="card-grid"><p class="muted">Loading recurring payments...</p></div>
+</section>
+{% endblock %}

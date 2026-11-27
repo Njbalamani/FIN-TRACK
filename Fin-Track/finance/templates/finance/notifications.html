@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Notifications | FinTrack Pro{% endblock %}
+{% block page_title %}Notifications{% endblock %}
+{% block content %}
+<section class="page-head glass-card">
+  <div>
+    <p class="eyebrow">Alerts</p>
+    <h2>Notifications</h2>
+    <p class="muted">Review reminders and system messages generated from your workspace.</p>
+  </div>
+  <button class="btn btn--secondary" id="markAllRead" type="button">Mark all as read</button>
+</section>
+
+<section class="glass-card table-card">
+  <header class="card-head"><div><p class="eyebrow">Inbox</p><h3>Recent notifications</h3></div></header>
+  <div id="notificationList" class="list-stack"><p class="muted">Loading notifications...</p></div>
+</section>
+{% endblock %}

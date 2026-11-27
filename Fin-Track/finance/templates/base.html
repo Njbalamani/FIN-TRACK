@@ -1,0 +1,124 @@
+{% load static %}
+<!doctype html>
+<html lang="en" data-currency="{{ fintrack_currency|default:'USD' }}" data-theme="{{ fintrack_theme|default:'midnight' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="csrf-token" content="{{ csrf_token }}">
+  <meta name="fintrack-currency" content="{{ fintrack_currency|default:'USD' }}">
+  <meta name="theme-color" content="#070b12">
+  <title>{% block title %}FinTrack Pro{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'finance/css/finance.css' %}">
+  {% block extra_head %}{% endblock %}
+  <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script defer src="{% static 'finance/js/finance.js' %}"></script>
+</head>
+<body class="{% if user.is_authenticated %}app-body{% else %}auth-body{% endif %}">
+{% if user.is_authenticated %}
+<div class="app-shell" id="appShell">
+  <aside class="sidebar" id="sidebar" aria-label="Primary navigation">
+    <div class="sidebar__head">
+      <a class="brand" href="{% url 'dashboard' %}" aria-label="FinTrack Pro overview">
+        <span class="brand__mark" aria-hidden="true">FT</span>
+        <span class="brand__text"><strong>FinTrack</strong><small>PRO</small></span>
+      </a>
+      <button class="icon-btn sidebar__close" id="sidebarClose" type="button" aria-label="Close navigation">Close</button>
+    </div>
+    <nav class="sidebar__nav">
+      <p class="nav-label">Workspace</p>
+      <a class="nav-link" href="{% url 'dashboard' %}" data-nav="dashboard"><span class="nav-link__glyph" aria-hidden="true">OV</span><span>Overview</span></a>
+      <a class="nav-link" href="{% url 'income' %}" data-nav="income"><span class="nav-link__glyph" aria-hidden="true">IN</span><span>Income</span></a>
+      <a class="nav-link" href="{% url 'expenses' %}" data-nav="expenses"><span class="nav-link__glyph" aria-hidden="true">EX</span><span>Expenses</span></a>
+      <a class="nav-link" href="{% url 'receipts' %}" data-nav="receipts"><span class="nav-link__glyph" aria-hidden="true">RCP</span><span>Receipts</span></a>
+      <a class="nav-link" href="{% url 'budgets' %}" data-nav="budgets"><span class="nav-link__glyph" aria-hidden="true">BG</span><span>Budgets</span></a>
+      <a class="nav-link" href="{% url 'goals' %}" data-nav="goals"><span class="nav-link__glyph" aria-hidden="true">GO</span><span>Goals</span></a>
+      <a class="nav-link" href="{% url 'recurring' %}" data-nav="recurring"><span class="nav-link__glyph" aria-hidden="true">RC</span><span>Recurring</span></a>
+      <p class="nav-label">Intelligence</p>
+      <a class="nav-link" href="{% url 'health' %}" data-nav="health"><span class="nav-link__glyph" aria-hidden="true">HL</span><span>Health</span></a>
+      <a class="nav-link" href="{% url 'digest' %}" data-nav="digest"><span class="nav-link__glyph" aria-hidden="true">DG</span><span>Digest</span></a>
+      <a class="nav-link" href="{% url 'anomalies' %}" data-nav="anomalies"><span class="nav-link__glyph" aria-hidden="true">AN</span><span>Anomalies</span></a>
+      <a class="nav-link" href="{% url 'insights' %}" data-nav="insights"><span class="nav-link__glyph" aria-hidden="true">AI</span><span>Insights</span></a>
+      <a class="nav-link" href="{% url 'reports' %}" data-nav="reports"><span class="nav-link__glyph" aria-hidden="true">RP</span><span>Reports</span></a>
+      <a class="nav-link" href="{% url 'notifications' %}" data-nav="notifications"><span class="nav-link__glyph" aria-hidden="true">NT</span><span>Notifications</span>
+        {% if unread_notifications %}<span class="nav-count">{{ unread_notifications }}</span>{% endif %}
+      </a>
+      <a class="nav-link" href="{% url 'audit' %}" data-nav="audit"><span class="nav-link__glyph" aria-hidden="true">AU</span><span>Audit log</span></a>
+      <p class="nav-label">Account</p>
+      <a class="nav-link" href="{% url 'profile' %}" data-nav="profile"><span class="nav-link__glyph" aria-hidden="true">PR</span><span>Profile</span></a>
+      <a class="nav-link" href="{% url 'account_settings' %}" data-nav="account_settings"><span class="nav-link__glyph" aria-hidden="true">ST</span><span>Settings</span></a>
+      <a class="nav-link" href="{% url 'password_change' %}" data-nav="password_change"><span class="nav-link__glyph" aria-hidden="true">PW</span><span>Password</span></a>
+      <a class="nav-link" href="{% url 'api_tokens' %}" data-nav="api_tokens"><span class="nav-link__glyph" aria-hidden="true">API</span><span>API access</span></a>
+      <form method="post" action="{% url 'logout' %}" class="logout-form">
+        {% csrf_token %}
+        <button type="submit" class="nav-link nav-link--button" data-nav="logout"><span class="nav-link__glyph" aria-hidden="true">OUT</span><span>Sign out</span></button>
+      </form>
+    </nav>
+    <div class="sidebar__foot">
+      <span class="avatar avatar--small" aria-hidden="true">{{ user.display_name|slice:":1"|upper }}</span>
+      <span class="sidebar__user"><strong>{{ user.display_name }}</strong><small>Private workspace</small></span>
+    </div>
+  </aside>
+  <div class="nav-overlay" id="navOverlay" aria-hidden="true" hidden></div>
+  <div class="app-frame">
+    <header class="topbar">
+      <button class="icon-btn menu-btn" id="navToggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="sidebar">Menu</button>
+      <div class="topbar__context">
+        <span class="eyebrow">FinTrack Pro</span>
+        <h1>{% block page_title %}Workspace{% endblock %}</h1>
+      </div>
+      <div class="topbar__actions">
+        <span class="topbar__status"><span class="status-dot" aria-hidden="true"></span>Private workspace</span>
+        <a class="pill-link" href="{% url 'notifications' %}">Alerts
+          {% if unread_notifications %}<span class="pill-link__count">{{ unread_notifications }}</span>{% endif %}
+        </a>
+        <span class="avatar" aria-hidden="true">{{ user.display_name|slice:":1"|upper }}</span>
+      </div>
+    </header>
+    <main class="content">
+{% else %}
+<div class="auth-shell">
+  <section class="auth-showcase" aria-label="FinTrack Pro overview">
+    <a class="brand brand--auth" href="{% url 'login' %}" aria-label="FinTrack Pro">
+      <span class="brand__mark" aria-hidden="true">FT</span>
+      <span class="brand__text"><strong>FinTrack</strong><small>PRO</small></span>
+    </a>
+    <div class="auth-showcase__content">
+      <p class="eyebrow">Private wealth intelligence</p>
+      <h2>See the whole picture.<br>Act with confidence.</h2>
+      <p class="auth-lead">A refined command center for income, expenses, budgets, goals, and recurring commitments.</p>
+      <div class="auth-orbits" aria-hidden="true"><span></span><span></span><span></span></div>
+    </div>
+    <p class="auth-fineprint">Estimates are not guaranteed financial advice.</p>
+  </section>
+  <main class="auth-panel">
+    <div class="auth-panel__inner">
+{% endif %}
+
+{% if messages %}
+<div class="flash-stack" role="status" aria-live="polite">
+  {% for message in messages %}
+  <div class="flash flash-{{ message.tags|default:'info' }}">{{ message }}</div>
+  {% endfor %}
+</div>
+{% endif %}
+
+{% block content %}{% endblock %}
+
+{% if user.is_authenticated %}
+    </main>
+  </div>
+</div>
+{% else %}
+    </div>
+  </main>
+</div>
+{% endif %}
+</body>
+</html>

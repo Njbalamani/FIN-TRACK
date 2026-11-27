@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% block title %}Financial health | FinTrack Pro{% endblock %}
+{% block page_title %}Financial health{% endblock %}
+{% block content %}
+<section class="page-head glass-card">
+  <div>
+    <p class="eyebrow">Recorded-world assessment</p>
+    <h2>Your financial health score</h2>
+    <p class="muted">A transparent estimate calculated only from income, spending, budgets, goals and recurring commitments you recorded.</p>
+  </div>
+  <div class="period-chip"><span>Period</span><strong>{{ health.period_start }} - {{ health.period_end }}</strong></div>
+</section>
+
+<section class="kpi-grid" aria-label="Health summary">
+  <article class="kpi-card glass-card" data-tone="gold">
+    <div class="kpi-card__top"><span>Score</span><span class="kpi-card__mark" aria-hidden="true">HS</span></div>
+    <p class="kpi-value">{{ health.score|floatformat:1 }}</p>
+    <p class="kpi-caption">Out of 100</p>
+  </article>
+  <article class="kpi-card glass-card" data-tone="silver">
+    <div class="kpi-card__top"><span>Rating</span><span class="kpi-card__mark" aria-hidden="true">RT</span></div>
+    <p class="kpi-value kpi-value--text">{{ health.rating }}</p>
+    <p class="kpi-caption">Based on weighted components</p>
+  </article>
+  <article class="kpi-card glass-card" data-tone="silver">
+    <div class="kpi-card__top"><span>Records reviewed</span><span class="kpi-card__mark" aria-hidden="true">RC</span></div>
+    <p class="kpi-value">{{ health.based_on_records }}</p>
+    <p class="kpi-caption">Income and expense entries</p>
+  </article>
+</section>
+
+<section class="dashboard-grid">
+  <article class="glass-card panel">
+    <header class="card-head"><div><p class="eyebrow">Components</p><h3>What shapes your score</h3></div></header>
+    <div class="list-stack">
+      {% for key, item in health.components.items %}
+      <div class="panel">
+        <div class="panel-foot"><strong>{{ key|capfirst }}</strong><span class="badge badge--gold">{{ item.score|floatformat:1 }}</span></div>
+        <div class="meter meter--slim" role="progressbar" aria-label="{{ key }} component" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ item.score|floatformat:0 }}"><span style="width: {{ item.score|floatformat:0 }}%"></span></div>
+        <p class="muted">{{ item.note }}</p>
+        <p class="muted">Weight: {{ item.weight|floatformat:2 }}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </article>
+  <article class="glass-card panel">
+    <header class="card-head"><div><p class="eyebrow">Next actions</p><h3>Suggested focus</h3></div></header>
+    <ul class="list-stack">
+      {% for item in health.advice %}<li class="list-item">{{ item }}</li>{% endfor %}
+    </ul>
+    <p class="disclaimer">Estimates are based only on your own records, not guaranteed financial advice.</p>
+    <a class="text-link" href="{% url 'api-financial-health' %}">Open JSON endpoint</a>
+  </article>
+</section>
+
+<section class="glass-card panel">
+  <header class="card-head">
+    <div><p class="eyebrow">Data quality</p><h3>Possible duplicate expenses</h3></div>
+    <a class="text-link" href="{% url 'api-expense-duplicates' %}">Open JSON endpoint</a>
+  </header>
+  {% if duplicates %}
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>Merchant</th><th>Category</th><th>Amount</th><th>Records</th><th>Dates</th><th>Review value</th></tr></thead>
+      <tbody>
+        {% for group in duplicates %}
+        <tr>
+          <td>{{ group.merchant }}</td>
+          <td>{{ group.category }}</td>
+          <td>{{ group.amount|floatformat:2 }}</td>
+          <td>{{ group.count }}</td>
+          <td>{{ group.dates|join:", " }}</td>
+          <td>{{ group.potential_savings|floatformat:2 }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <p class="muted">No likely duplicates found in the last 90 days.</p>
+  {% endif %}
+  <p class="disclaimer">Review each group manually before deleting any records.</p>
+</section>
+{% endblock %}

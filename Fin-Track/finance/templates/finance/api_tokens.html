@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}API access | FinTrack Pro{% endblock %}
+{% block page_title %}API access{% endblock %}
+{% block content %}
+<section class="page-head glass-card">
+  <div>
+    <p class="eyebrow">Developer controls</p>
+    <h2>Manage your personal API key.</h2>
+    <p class="muted">One token per account. The full key is displayed once at creation; later views are masked.</p>
+  </div>
+  <span class="badge {% if tokens %}badge--gold{% else %}badge--muted{% endif %}">{{ tokens|length }} active</span>
+</section>
+
+<section class="workspace-grid">
+  <article class="glass-card form-card">
+    <header class="card-head">
+      <div><p class="eyebrow">Token lifecycle</p><h3>Create or revoke</h3></div>
+    </header>
+    <div class="stack-form">
+      <p class="muted">Tokens inherit your account permissions and are scoped only to your records. Store them in a secret manager, never in source control.</p>
+      <form method="post" class="form-actions">
+        {% csrf_token %}
+        <input type="hidden" name="action" value="create">
+        <button class="btn btn--primary" type="submit">{% if tokens %}Rotate key{% else %}Create API key{% endif %}</button>
+      </form>
+      <form method="post" class="form-actions">
+        {% csrf_token %}
+        <input type="hidden" name="action" value="revoke">
+        <button class="btn btn--danger" type="submit" {% if not tokens %}disabled{% endif %}>Revoke key</button>
+      </form>
+    </div>
+  </article>
+
+  <article class="glass-card panel">
+    <header class="card-head">
+      <div><p class="eyebrow">Security note</p><h3>Treat keys like passwords</h3></div>
+    </header>
+    <div class="list-stack">
+      <div class="list-item"><span><span class="list-item__title">Masked listings</span><span class="list-item__meta">Only the first and last four characters are shown</span></span><span class="badge badge--success">Active</span></div>
+      <div class="list-item"><span><span class="list-item__title">Rate limiting</span><span class="list-item__meta">Token endpoints use the strict auth throttle scope</span></span><span class="badge badge--success">Active</span></div>
+      <div class="list-item"><span><span class="list-item__title">Audit trail</span><span class="list-item__meta">API create and revoke actions are recorded</span></span><span class="badge badge--success">Active</span></div>
+    </div>
+  </article>
+</section>
+
+<section class="glass-card table-card">
+  <header class="card-head">
+    <div><p class="eyebrow">Active credentials</p><h3>Your API tokens</h3></div>
+    <a class="text-link" href="/api/docs/">Open API reference</a>
+  </header>
+  <div class="table-scroll">
+    <table class="data-table">
+      <thead><tr><th>Key</th><th>Created</th><th>Status</th></tr></thead>
+      <tbody>
+        {% for token in tokens %}
+        <tr>
+          <td><span class="token-key">{{ token.masked_key }}</span></td>
+          <td>{{ token.created|date:'Y-m-d H:i' }}</td>
+          <td><span class="badge badge--success">Active</span></td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="3"><p class="empty-state__text">No API token yet. Create one only if you need programmatic access.</p></td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Create account | FinTrack Pro{% endblock %}
+{% block page_title %}Create account{% endblock %}
+{% block content %}
+<section class="auth-card glass-card">
+  <p class="eyebrow">Begin with clarity</p>
+  <h2>Create your private workspace</h2>
+  <p class="muted">Your records stay scoped to your account.</p>
+  <form method="post" class="stack-form auth-form" novalidate>
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+    {% for field in form %}
+    <div class="field {% if field.errors %}field--error{% endif %}">
+      <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+      {{ field }}
+      {% if field.help_text %}<small class="field__hint">{{ field.help_text }}</small>{% endif %}
+      {% for error in field.errors %}<span class="field__error">{{ error }}</span>{% endfor %}
+    </div>
+    {% endfor %}
+    <button class="btn btn--primary btn--block" type="submit">Create account</button>
+  </form>
+  <p class="auth-switch">Already registered? <a href="{% url 'login' %}">Sign in</a></p>
+</section>
+{% endblock %}

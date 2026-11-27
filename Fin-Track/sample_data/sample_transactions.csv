@@ -1,0 +1,21 @@
+date,amount,category,merchant,description,payment_method
+2026-07-03,1850.00,Housing,Northside Properties,Monthly rent for July,bank
+2026-07-08,86.42,Food,Green Market,Groceries and household supplies,card
+2026-07-11,42.75,Transport,City Metro,Metro card top-up,card
+2026-07-16,29.99,Entertainment,Streamline Media,Monthly streaming subscription,card
+2026-07-24,120.00,Health,Cedar Pharmacy,Prescription and pharmacy items,cash
+2026-08-02,1850.00,Housing,Northside Properties,Monthly rent for August,bank
+2026-08-06,64.30,Food,Cafe Lumen,Coffee and lunch with colleagues,card
+2026-08-13,53.80,Transport,Fuel Stop,Fuel for commute,card
+2026-08-19,149.99,Shopping,Atlas Outfitters,Seasonal clothing purchase,card
+2026-08-28,35.00,Education,Open Course Library,Online course fee,upi
+2026-09-04,1850.00,Housing,Northside Properties,Monthly rent for September,bank
+2026-09-09,92.15,Food,Green Market,Groceries and pantry items,card
+2026-09-15,45.00,Transport,City Metro,Metro card top-up,card
+2026-09-21,210.00,Travel,Harbor View Hotel,Weekend hotel stay,card
+2026-09-27,18.50,Entertainment,Cinema House,Movie ticket,cash
+2026-10-03,1850.00,Housing,Northside Properties,Monthly rent for October,bank
+2026-10-07,78.90,Food,Green Market,Groceries and fresh produce,card
+2026-10-12,62.40,Transport,Rideshare Co,Airport ride,upi
+2026-10-18,95.00,Health,Westside Clinic,Copay for visit,card
+2026-10-25,144.25,Shopping,Harbor Books,Books and stationery,card

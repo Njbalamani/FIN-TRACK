@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% block title %}Budgets | FinTrack Pro{% endblock %}
+{% block page_title %}Budgets{% endblock %}
+{% block content %}
+<section class="page-head glass-card">
+  <div>
+    <p class="eyebrow">Spending boundaries</p>
+    <h2>Budgets and allocations</h2>
+    <p class="muted">Set monthly limits, distribute category allocations, and watch utilization in three dimensions.</p>
+  </div>
+</section>
+
+<div class="workspace-grid">
+  <section class="glass-card form-card">
+    <header class="card-head"><div><p class="eyebrow">Monthly plan</p><h3>Create budget</h3></div></header>
+    <form id="budgetForm" class="stack-form form-grid" novalidate>
+      <div class="field">
+        <label for="budgetMonth">Month</label>
+        <input id="budgetMonth" name="month" type="month" required>
+      </div>
+      <div class="field">
+        <label for="budgetName">Name</label>
+        <input id="budgetName" name="name" type="text" maxlength="100" placeholder="Optional">
+      </div>
+      <div class="field">
+        <label for="budgetLimit">Total limit</label>
+        <input id="budgetLimit" name="total_limit" type="number" min="0.01" step="0.01" placeholder="—" required>
+      </div>
+      <div class="field">
+        <label for="budgetThreshold">Alert threshold</label>
+        <input id="budgetThreshold" name="alert_threshold" type="number" min="1" max="100" step="0.1" placeholder="—">
+      </div>
+      <div class="field field--full">
+        <label for="budgetNotes">Notes</label>
+        <textarea id="budgetNotes" name="notes" rows="3" placeholder="Optional context"></textarea>
+      </div>
+      <div class="form-actions form-actions--full"><button class="btn btn--primary" type="submit">Save budget</button></div>
+    </form>
+  </section>
+
+  <section class="glass-card form-card">
+    <header class="card-head"><div><p class="eyebrow">Distribution</p><h3>Allocate category limit</h3></div></header>
+    <form id="budgetCategoryForm" class="stack-form form-grid" novalidate>
+      <div class="field">
+        <label for="budgetSelect">Budget</label>
+        <select id="budgetSelect" name="budget" required><option value="">Choose budget</option></select>
+      </div>
+      <div class="field">
+        <label for="budgetCategorySelect">Category</label>
+        <select id="budgetCategorySelect" name="category" required><option value="">Choose category</option></select>
+      </div>
+      <div class="field field--full">
+        <label for="allocationLimit">Limit</label>
+        <input id="allocationLimit" name="limit" type="number" min="0.01" step="0.01" placeholder="—" required>
+      </div>
+      <div class="form-actions form-actions--full"><button class="btn btn--secondary" type="submit">Add allocation</button></div>
+    </form>
+  </section>
+</div>
+
+<section class="glass-card panel orbit-panel">
+  <header class="card-head">
+    <div><p class="eyebrow">Three-dimensional view</p><h3>Budget utilization orbit</h3></div>
+    <span class="badge badge--gold">Live utilization</span>
+  </header>
+  <div class="orbit-stage">
+    <canvas id="budgetOrbitCanvas" role="img" aria-label="Three-dimensional budget utilization ring"></canvas>
+    <p class="viz-fallback muted" id="budgetOrbitFallback" hidden>Orbit visualization unavailable.</p>
+  </div>
+  <p class="disclaimer">The orbit represents the share of the selected budget that has been used.</p>
+</section>
+
+<section class="glass-card table-card">
+  <header class="card-head"><div><p class="eyebrow">Plans</p><h3>Budget list</h3></div></header>
+  <div class="card-grid" id="budgetList"><p class="muted">Loading budgets...</p></div>
+</section>
+
+<section class="glass-card table-card">
+  <header class="card-head"><div><p class="eyebrow">Allocations</p><h3>Category breakdown</h3></div></header>
+  <div id="budgetBreakdown" class="list-stack"><p class="muted">Loading allocations...</p></div>
+</section>
+{% endblock %}

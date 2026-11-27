@@ -1,0 +1,43 @@
+# Version control
+.git
+.gitignore
+.github
+
+# Virtual environments and secrets
+.venv
+venv
+ENV
+env
+.env
+.env.*
+
+# Python bytecode and build output
+__pycache__
+*.py[cod]
+*.so
+*.egg-info
+build
+dist
+.pytest_cache
+.coverage
+htmlcov
+
+# Databases, logs, and runtime files
+*.sqlite3
+*.db
+*.log
+celerybeat-schedule
+celerybeat-schedule.db
+celerybeat.pid
+
+# Generated and uploaded content
+media
+staticfiles
+node_modules
+
+# Local documentation and Compose files are not needed in the image
+docs
+sample_data
+README.md
+INSTALLATION.md
+docker-compose.yml
