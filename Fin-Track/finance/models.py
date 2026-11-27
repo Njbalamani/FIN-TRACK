@@ -315,4 +315,3 @@ class ReceiptAttachment(models.Model):
     def __str__(self):
         return self.original_name
 
-
