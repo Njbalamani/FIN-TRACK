@@ -356,6 +356,7 @@ Open `http://127.0.0.1:8000/` for the app. Public docs: `/api/docs/`, `/api/redo
 | `SECRET_KEY` | Django signing secret | `replace-with-a-long-random-secret-key` | Required; set a strong unique value outside local dev. |
 | `DEBUG` | Debug mode | `True` | Use `False` in deployment. |
 | `ALLOWED_HOSTS` | Allowed hostnames | `localhost,127.0.0.1` | Comma-separated. |
+| `SECURE_SSL_REDIRECT` | Force HTTPS redirects outside DEBUG | `True` | Automatically disabled under `manage.py test`; set `False` only for controlled HTTP environments. |
 | `DB_ENGINE` | Database backend selector | `sqlite` | `sqlite` locally; `postgresql`/`postgres` for PostgreSQL. |
 | `SQLITE_NAME` | SQLite filename | `fintrack_pro.sqlite3` | Relative to project base dir when SQLite is used. |
 | `DB_NAME` | PostgreSQL database name | `fintrack_pro` | Used when `DB_ENGINE=postgresql`; Compose maps to `POSTGRES_DB`. |
