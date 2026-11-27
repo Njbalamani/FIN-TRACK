@@ -2,6 +2,8 @@
 
 Maintained by N J Bala Manikantan
 
+**Documentation date:** 27/11/2026
+
 FinTrack Pro is a self-hosted, user-scoped personal finance platform built with Django 6.1 and Django REST Framework. It combines account management, transaction tracking, budgeting, savings goals, recurring payments, explainable insights, report generation, receipt vaulting, notifications, audit trails, and a documented REST API in one secure workspace. The application is designed for personal tracking and estimation only; it does not connect to bank credentials, process real transactions, or provide guaranteed financial advice.
 
 ## Project Status

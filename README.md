@@ -4,6 +4,8 @@
 
 Repository: [Njbalamani/FIN-TRACK](https://github.com/Njbalamani/FIN-TRACK)
 
+**Documentation date:** 27/11/2026
+
 ## Repository structure
 
 ```text
