@@ -39,6 +39,7 @@ class ProfessionalWorkflowPagesTests(TestCase):
     @classmethod
     def tearDownClass(cls):
         shutil.rmtree(TEMP_MEDIA, ignore_errors=True)
+        super().tearDownClass()
 
     def setUp(self):
         self.user = User.objects.create_user(
