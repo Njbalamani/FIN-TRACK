@@ -47,6 +47,7 @@ class ReportTests(TestCase):
         self.assertEqual(response.data["report_type"], "monthly")
         download = self.client.get(reverse("api-report-download", args=[response.data["id"]]))
         self.assertEqual(download.status_code, 200)
+        self.assertGreater(len(b"".join(download.streaming_content)), 50)
 
         other = User.objects.create_user(username="other", email="other@example.com", password="StrongPass123!")
         client = APIClient()
